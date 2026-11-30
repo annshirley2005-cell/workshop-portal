@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Propose a Workshop | Campus Workshop Portal{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>Submit a Workshop Proposal</h1>
+    <p class="meta">Prospective speakers and participants can propose new campus workshop topics here.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+
+      <div class="actions">
+        <button type="submit" class="btn">Submit Proposal</button>
+        <a href="{% url 'workshop_list' %}" class="btn btn-secondary">Back to Workshops</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
